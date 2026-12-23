@@ -1,3 +1,5 @@
+> **Standalone maintenance copy** of [pngjs/pngjs](https://github.com/pngjs/pngjs), originally created by Luke Page and contributors. This copy keeps the complete upstream history and the original MIT license (see `LICENSE`); it is not affiliated with the original authors. Upstream had no commit since May 2023 while bug reports remained open. Fixes are documented in the commit log.
+
 ![build](https://github.com/pngjs/pngjs/actions/workflows/ci.yml/badge.svg?branch=main) [![codecov](https://codecov.io/gh/pngjs/pngjs/branch/master/graph/badge.svg)](https://codecov.io/gh/pngjs/pngjs) [![npm version](https://badge.fury.io/js/pngjs.svg)](http://badge.fury.io/js/pngjs)
 
 # pngjs

@@ -30,7 +30,7 @@
     "pngjs"
   ],
   "engines": {
-    "node": ">=14.19.0"
+    "node": ">=18"
   },
   "main": "./lib/png.js",
   "directories": {
@@ -40,6 +40,7 @@
   },
   "files": [
     "browser.js",
+    "index.d.ts",
     "lib/"
   ],
   "scripts": {
@@ -50,7 +51,8 @@
     "test": "yarn lint && yarn prettier:check && tape test/*-spec.js | tap-dot && node test/run-compare",
     "lint": "eslint .",
     "prettier:write": "prettier --write .",
-    "prettier:check": "prettier --check ."
+    "prettier:check": "prettier --check .",
+    "test:types": "tsc --noEmit --strict --module node16 --moduleResolution node16 test/types.ts"
   },
   "repository": {
     "type": "git",
@@ -61,6 +63,7 @@
     "url": "https://github.com/pngjs/pngjs/issues"
   },
   "devDependencies": {
+    "@types/node": "^24.19.5",
     "browserify": "17.0.0",
     "buffer-equal": "1.0.1",
     "connect": "3.7.0",
@@ -71,6 +74,8 @@
     "puppeteer": "19.7.1",
     "serve-static": "1.15.0",
     "tap-dot": "2.0.0",
-    "tape": "5.6.3"
-  }
+    "tape": "5.6.3",
+    "typescript": "^7.1.2"
+  },
+  "types": "./index.d.ts"
 }

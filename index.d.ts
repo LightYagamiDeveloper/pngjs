@@ -64,7 +64,7 @@ export declare class PNG extends Stream {
     width: number,
     height: number,
     deltaX: number,
-    deltaY: number
+    deltaY: number,
   ): this;
   /** Apply gamma correction to this image in place. */
   adjustGamma(): void;
@@ -81,7 +81,7 @@ export declare class PNG extends Stream {
     width: number,
     height: number,
     deltaX: number,
-    deltaY: number
+    deltaY: number,
   ): void;
   static adjustGamma(src: PNGImage): void;
 }

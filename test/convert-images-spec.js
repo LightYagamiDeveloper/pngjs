@@ -32,7 +32,7 @@ fs.readdir(__dirname + "/in/", function (err, files) {
               "\n" +
               e.message +
               "\n" +
-              e.stack
+              e.stack,
           );
         } else {
           t.pass("completed");
@@ -56,7 +56,7 @@ fs.readdir(__dirname + "/in/", function (err, files) {
           .on("finish", function () {
             t.pass("completed");
             t.end();
-          })
+          }),
       );
     });
 
@@ -73,7 +73,7 @@ fs.readdir(__dirname + "/in/", function (err, files) {
                 "\n" +
                 err.message +
                 "\n" +
-                err.stack
+                err.stack,
             );
           } else {
             t.pass("completed");
@@ -92,7 +92,7 @@ fs.readdir(__dirname + "/in/", function (err, files) {
               .on("finish", function () {
                 t.pass("completed");
                 t.end();
-              })
+              }),
           );
         });
     });

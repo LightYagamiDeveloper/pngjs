@@ -53,7 +53,7 @@ test("should correctly parse an 1-bit colormap png", function (t) {
       while (x--)
         if (getPixel(png, x, y) !== 0x000000ff) {
           t.fail(
-            "pixel does not match - " + getPixel(png, x, y) + " !== 0x000000FF"
+            "pixel does not match - " + getPixel(png, x, y) + " !== 0x000000FF",
           );
           isOk = false;
           break;
@@ -86,7 +86,7 @@ test("should correctly parse an 8-bit grayscale png", function (t) {
             "pixel does not match - " +
               getPixel(png, x, y) +
               " !== " +
-              ((x ^ y) * 286331136 + 255)
+              ((x ^ y) * 286331136 + 255),
           );
           isOk = false;
           break;
@@ -123,7 +123,7 @@ test("should correctly parse an 8-bit truecolor png", function (t) {
             "pixel does not match - " +
               getPixel(png, x, y) +
               " !== " +
-              (x * 285212672 + y * 1114112 + (x ^ y) * 4352 + 255)
+              (x * 285212672 + y * 1114112 + (x ^ y) * 4352 + 255),
           );
           isOk = false;
           break;
@@ -160,7 +160,7 @@ test("should correctly parse an 8-bit truecolor png with alpha", function (t) {
             "pixel does not match - " +
               getPixel(png, x, y) +
               " !== " +
-              (x * 285212672 + y * 1114112 + (x ^ y) * 17)
+              (x * 285212672 + y * 1114112 + (x ^ y) * 17),
           );
           isOk = false;
           break;
@@ -222,7 +222,10 @@ test("should correctly read an indexed color image", function (t) {
 
         if (getPixel(png, x, y) !== expected) {
           t.fail(
-            "pixel does not match - " + getPixel(png, x, y) + " !== " + expected
+            "pixel does not match - " +
+              getPixel(png, x, y) +
+              " !== " +
+              expected,
           );
           isOk = false;
           break;
@@ -265,7 +268,10 @@ test("should correctly read an indexed color image with alpha", function (t) {
 
         if (getPixel(png, x, y) !== expected) {
           t.fail(
-            "pixel does not match - " + getPixel(png, x, y) + " !== " + expected
+            "pixel does not match - " +
+              getPixel(png, x, y) +
+              " !== " +
+              expected,
           );
           isOk = false;
           break;
@@ -359,7 +365,7 @@ test("should bail with an error given a truncated PNG", function (t) {
 test("should return an error if a PNG is normal except for a missing IEND", function (t) {
   let buf = Buffer.from(
     "89504e470d0a1a0a0000000d49484452000000100000001008000000003a98a0bd000000017352474200aece1ce90000002174455874536f6674776172650047726170686963436f6e7665727465722028496e74656c297787fa190000008849444154789c448e4111c020100363010b58c00216b080052c60010b58c0c259c00216ae4d3b69df99dd0d1062caa5b63ee6b27d1c012996dceae86b6ef38398106acb65ae3e8edbbef780564b5e73743fdb409e1ef2f4803c3de4e901797ac8d3f3f0f490a7077ffffd03f5f507eaeb0fd4d71fa8af3f505f7fa0befe7c7dfdb9000000ffff0300c0fd7f8179301408",
-    "hex"
+    "hex",
   );
 
   return parseBuffer(buf, function (err) {
